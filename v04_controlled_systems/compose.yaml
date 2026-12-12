@@ -1,0 +1,19 @@
+services:
+  simulation:
+    build: .
+    image: ads-v04:local
+    user: "${ADS_UID:-10001}:${ADS_GID:-10001}"
+    volumes:
+      - ./output:/output
+  tests:
+    build: .
+    image: ads-v04:local
+    command: ["python", "-m", "unittest", "discover", "-s", "tests", "-v"]
+    profiles: [test]
+  dashboard:
+    build: .
+    image: ads-v04:local
+    command: ["python", "dashboard.py"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    profiles: [dashboard]
