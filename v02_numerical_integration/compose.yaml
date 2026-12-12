@@ -1,0 +1,9 @@
+services:
+  simulation:
+    build: .
+    image: ads-v02:local
+  tests:
+    image: ads-v02:local
+    build: .
+    command: ["python", "-m", "unittest", "discover", "-s", "tests", "-v"]
+    profiles: [test]
